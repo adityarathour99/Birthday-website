@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lumina Birthday</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* --- Global & Utility --- */
+    body {
+        overscroll-behavior: none;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        /* Background handled in App.tsx */
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
+    .animate-spin-slow { animation: spin-slow 8s linear infinite; }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+
+    /* --- CAKE DESIGN (from cake1.html) --- */
+    :root {
+        --vanilla: #f0e4d0;
+        --chocolate: #553c13;
+    }
+
+    .cake-container {
+        position: relative;
+        width: 250px;
+        height: 200px;
+    }
+
+    .plate {
+        width: 270px;
+        height: 110px;
+        position: absolute;
+        bottom: -10px;
+        left: -10px;
+        background-color: #ccc;
+        border-radius: 50%;
+        box-shadow:
+            0 2px 0 #a3a3a3,
+            0 4px 0 #a3a3a3,
+            0 5px 40px rgba(0, 0, 0, 0.5);
+        z-index: 0;
+    }
+
+    .layer {
+        position: absolute;
+        display: block;
+        width: 250px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: var(--chocolate);
+        box-shadow:
+            0 2px 0px #6e4b0d,
+            0 4px 0px #4a2f00,
+            0 6px 0px #4a2e00,
+            0 8px 0px #492d00,
+            0 10px 0px #482c00,
+            0 12px 0px #472a00,
+            0 14px 0px #462900,
+            0 16px 0px #452800,
+            0 18px 0px #442700,
+            0 20px 0px #432600,
+            0 22px 0px #422500,
+            0 24px 0px #412400,
+            0 26px 0px #402300,
+            0 28px 0px #3f2200,
+            0 30px 0px #3e2100;
+    }
+
+    .layer-top { top: 0px; z-index: 3; }
+    .layer-middle { top: 33px; z-index: 2; }
+    .layer-bottom { top: 66px; z-index: 1; }
+
+    .icing {
+        position: absolute;
+        top: 2px;
+        left: 5px;
+        background-color: var(--vanilla);
+        width: 240px;
+        height: 90px;
+        border-radius: 50%;
+        z-index: 4;
+    }
+
+    .icing::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        right: 5px;
+        bottom: 6px;
+        left: 5px;
+        background-color: #f6eac8;
+        box-shadow:
+            0 0 4px #f8edda,
+            0 0 4px #f8edda,
+            0 0 4px #f8edda;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .drip {
+        position: absolute;
+        display: block;
+        width: 50px;
+        height: 60px;
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+        background-color: var(--vanilla);
+        z-index: 4;
+    }
+
+    .drip1 {
+        top: 53px;
+        left: 5px;
+        transform: skewY(15deg);
+        height: 48px;
+        width: 40px;
+    }
+
+    .drip2 {
+        top: 69px;
+        left: 181px;
+        transform: skewY(-15deg);
+    }
+
+    .drip3 {
+        top: 54px;
+        left: 90px;
+        width: 80px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+    }
+
+    /* --- CANDLE DESIGN (from candle.html) --- */
+    .candle-body {
+      position: absolute;
+      width: 2rem;
+      height: 10rem; /* Original height */
+      background-color: red;
+      border-radius: 1rem / .5rem;
+      background-image: repeating-linear-gradient(
+        45deg,
+        white, white 10%,
+        transparent 10%, transparent 20%
+      );
+      /* CRITICAL: Anchor to bottom of container so scaling works upwards */
+      bottom: 0;
+      /* Adjust origin for scaling */
+      transform-origin: bottom center;
+    }
+    
+    /* Wick (::before in reference) */
+    .candle-wick {
+      position: absolute;
+      width: .5rem;
+      height: 2rem;
+      border-radius: .25rem / .15rem;
+      background-color: black;
+      top: -1.5rem;
+      left: .75rem;
+      z-index: -1;
+    }
+
+    /* Candle Top (::after in reference) */
+    .candle-top {
+      width: 2rem;
+      height: 1rem;
+      background-color: red;
+      display: block;
+      border-radius: 50%;
+      position: absolute;
+      top: 0;
+    }
+
+    /* --- FLAME DESIGN (from flame1.html) --- */
+    .flame-container {
+      position: absolute;
+      left: 0.2rem; /* Center on candle width 2rem */
+      bottom: 100%;
+      margin-bottom: 1.5rem; /* Sit on top of wick */
+      transform-origin: bottom center;
+    }
+
+    .wht { 
+      color: white;
+      animation: burn-wht 1.8s infinite;
+      box-shadow: 0 0 1rem white;
+    }
+    .ylw { 
+      color: gold;
+      top: 1.8rem;
+      animation: burn-ylw 1.6s infinite;
+      box-shadow: 0 0 1rem gold;
+      opacity: .9;
+    }
+    .orng { 
+      color: orange;
+      top: 3.6rem;
+      animation: burn-orng 0.4s infinite;
+      box-shadow: 0 0 1rem orange;
+      opacity: .8;
+    }
+    .red { 
+      color: crimson;
+      top: 5.4rem;
+      animation: burn-red 1s infinite;
+      opacity: .7;
+    }
+    .smoke { 
+      color: black;
+      box-shadow: 0 0 2rem black;
+      background-color: currentColor;
+      position: relative;
+      border-color: currentColor;
+      width: .25rem;
+      height: .25rem;
+      top: 7rem;
+      animation-timing-function: ease-out;
+      animation-iteration-count: infinite;
+    }
+    .smk-1 {animation-duration: .5s; animation-name: burn-smoke-rev; left: .5rem;}
+    .smk-2 {animation-duration: .6s; animation-name: burn-smoke; left: -.5rem;}
+    .smk-3 {animation-duration: .7s; animation-name: burn-smoke-rev; left: 1rem;}
+    .smk-4 {animation-duration: .8s; animation-name: burn-smoke; left: 1.5rem;}
+    .smk-5 {animation-duration: .9s; animation-name: burn-smoke; left: 2rem;}
+    
+    .flm-part {
+      background-color: currentColor;
+      border-radius: 50%;
+      position: relative;
+      transform: rotate(60deg) skewX(0deg) scale(1);
+      border-color: currentColor;
+      width: 2rem;
+      height: 2rem;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .flm-part.flipped {
+      transform: rotate(120deg) skewX(0deg) scale(1);
+    }
+    .flm-part::before {
+      content: "";
+      position: absolute;
+      border-radius: 0 0 0 100%;
+      border-bottom-style: solid;
+      border-bottom-color: inherit;
+      height: .5rem;
+      width: 2rem;
+      left: -1rem;
+      top: -.5rem;
+      border-bottom-width: 2rem;
+    }
+    .flm-part.flipped::before {
+      border-radius: 100% 0 0 0;
+      border-bottom: 0 solid transparent;
+      border-top-style: solid;
+      border-top-color: inherit;
+      border-top-width: 2rem;
+      height: .5rem;
+      width: 2rem;
+      left: -1rem;
+      top: 0;
+    }
+    
+    @keyframes burn-wht {
+      0% { transform: rotate(60deg) skewX(0deg) scale(1)}
+      20% { transform: rotate(50deg) skewX(-3deg) scale(1.1)}
+      40% { transform: rotate(60deg) skewX(0deg) scale(1)}
+      60% { transform: rotate(70deg) skewX(3deg) scale(1.1)}
+      100% {transform: rotate(60deg) skew(0deg) scale(1)}
+    }
+    @keyframes burn-ylw {
+      0% { transform: rotate(120deg) skewX(0deg) scale(1.4)}
+      20% { transform: rotate(110deg) skewX(10deg) scale(1.5)}
+      40% { transform: rotate(120deg) skewX(0deg) scale(1.4)}
+      60% { transform: rotate(130deg) skewX(-10deg) scale(1.5)}
+      100% {transform: rotate(120deg) skew(0deg) scale(1.4)}
+    }
+    @keyframes burn-orng {
+      0% { transform: rotate(65deg) skewX(0deg) scale(1.6)}
+      20% { transform: rotate(60deg) skewX(-15deg) scale(1.7)}
+      40% { transform: rotate(65deg) skewX(0deg) scale(1.6)}
+      60% { transform: rotate(70deg) skewX(2deg) scale(1.7)}
+      100% {transform: rotate(65deg) skew(0deg) scale(1.6)}
+    }
+    @keyframes burn-red {
+      0% { transform: rotate(120deg) skewX(0deg) scale(1.8)}
+      20% { transform: rotate(118deg) skewX(5deg) scale(2)}
+      40% { transform: rotate(120deg) skewX(0deg) scale(1.8)}
+      60% { transform: rotate(122deg) skewX(-5deg) scale(2)}
+      100% {transform: rotate(120deg) skew(0deg) scale(1.8)}
+    }
+    @keyframes burn-smoke {
+      0% { transform: rotate(0deg) scale(1);  opacity: 1; }
+      100% {transform: rotate(360deg) scale(4); opacity: 0; top: 0;}
+    }
+    @keyframes burn-smoke-rev {
+      0% { transform: rotate(0deg) scale(1);  opacity: 1; }
+      100% {transform: rotate(-360deg) scale(5); opacity: 0; top: 0;}
+    }
+
+    /* --- MATCHSTICK DESIGN (from stick.html) --- */
+    .matchstick-container {
+        /* Position controlled by JS */
+        width: 150px;
+        height: 20px; /* Approximation for hit area */
+        pointer-events: none;
+    }
+
+    .stick {
+      position: absolute;
+      /* Adjusted top/left to center on cursor point */
+      top: 0;
+      left: 0;
+      width: 150px;
+      height: 8px;
+      background: #FFCC7A;
+      border-right: 3px solid #A3824E;
+      border-bottom: 3px solid #A3824E;
+      box-sizing: border-box;
+      border-radius: 99px;
+      transform-origin: 0 50%;
+      transform: rotateZ(20deg);
+    }
+    .stick::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 28px;
+      height: 18px;
+      background: #E80000;
+      border-bottom: 4px solid #940000;
+      border-radius: 100%;
+      transform: translateY(-50%);
+      box-sizing: border-box;
+      box-shadow: 0 0 30px 8px rgba(255, 0, 0, 0.4);
+    }
+    .stick::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100px;
+      height: 80px;
+      background: rgba(200, 0, 40, 0.4);
+      border-radius: 100%;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: color-dodge;
+      filter: blur(30px);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+</body>
+</html>

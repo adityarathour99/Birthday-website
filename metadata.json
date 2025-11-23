@@ -1,0 +1,7 @@
+{
+  "name": "Lumina Birthday",
+  "description": "An interactive birthday experience with virtual cake lighting, microphone-detected candle blowing, and AI-generated wishes.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

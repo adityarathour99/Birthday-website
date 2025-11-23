@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cake without Candle</title>
+<style>
+    :root {
+        --vanilla: #f0e4d0;
+        --chocolate: #553c13;
+    }
+
+    body {
+        background-color: #333;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .layer {
+        position: absolute;
+        display: block;
+        width: 250px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: var(--chocolate);
+        box-shadow:
+            0 2px 0px #6e4b0d,
+            0 4px 0px #4a2f00,
+            0 6px 0px #4a2e00,
+            0 8px 0px #492d00,
+            0 10px 0px #482c00,
+            0 12px 0px #472a00,
+            0 14px 0px #462900,
+            0 16px 0px #452800,
+            0 18px 0px #442700,
+            0 20px 0px #432600,
+            0 22px 0px #422500,
+            0 24px 0px #412400,
+            0 26px 0px #402300,
+            0 28px 0px #3f2200,
+            0 30px 0px #3e2100;
+    }
+
+    .cake {
+        position: relative;
+        width: 250px;
+        height: 200px;
+    }
+
+    .plate {
+        width: 270px;
+        height: 110px;
+        position: absolute;
+        bottom: -10px;
+        left: -10px;
+        background-color: #ccc;
+        border-radius: 50%;
+        box-shadow:
+            0 2px 0 #a3a3a3,
+            0 4px 0 #a3a3a3,
+            0 5px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .layer-top { top: 0px; }
+    .layer-middle { top: 33px; }
+    .layer-bottom { top: 66px; }
+
+    .icing {
+        position: absolute;
+        top: 2px;
+        left: 5px;
+        background-color: var(--vanilla);
+        width: 240px;
+        height: 90px;
+        border-radius: 50%;
+    }
+
+    .icing::before {
+        content: "";
+        position: absolute;
+        top: 4px;
+        right: 5px;
+        bottom: 6px;
+        left: 5px;
+        background-color: #f6eac8;
+        box-shadow:
+            0 0 4px #f8edda,
+            0 0 4px #f8edda,
+            0 0 4px #f8edda;
+        border-radius: 50%;
+        z-index: 1;
+    }
+
+    .drip {
+        position: absolute;
+        display: block;
+        width: 50px;
+        height: 60px;
+        border-bottom-left-radius: 25px;
+        border-bottom-right-radius: 25px;
+        background-color: var(--vanilla);
+    }
+
+    .drip1 {
+        top: 53px;
+        left: 5px;
+        transform: skewY(15deg);
+        height: 48px;
+        width: 40px;
+    }
+
+    .drip2 {
+        top: 69px;
+        left: 181px;
+        transform: skewY(-15deg);
+    }
+
+    .drip3 {
+        top: 54px;
+        left: 90px;
+        width: 80px;
+        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 40px;
+    }
+</style>
+</head>
+<body>
+<div class="cake">
+    <div class="plate"></div>
+    <div class="layer layer-bottom"></div>
+    <div class="layer layer-middle"></div>
+    <div class="layer layer-top"></div>
+    <div class="icing"></div>
+    <div class="drip drip1"></div>
+    <div class="drip drip2"></div>
+    <div class="drip drip3"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Matchstick with Ember</title>
+<style>
+  body {
+    background: #000;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+  }
+  #ui {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Adjusted margin-top based on fireSize assumption */
+    margin-top: -12.5px; /* half of (fireSize/4) if fireSize = 50 */
+    transform: translate(-50%, -50%);
+    transition: 100ms;
+  }
+  #ui .stick {
+    position: absolute;
+    z-index: 999;
+    top: 60px; /* fireSize(50) + 10 */
+    left: 13px; /* fireSize(50) / 2 - 12 */
+    width: 150px;
+    height: 8px;
+    background: #FFCC7A;
+    border-right: 3px solid #A3824E;
+    border-bottom: 3px solid #A3824E;
+    box-sizing: border-box;
+    border-radius: 99px;
+    transform-origin: 0 50%;
+    transform: rotateZ(20deg);
+  }
+  #ui .stick::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 28px;
+    height: 18px;
+    background: #E80000;
+    border-bottom: 4px solid #940000;
+    border-radius: 100%;
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    box-shadow: 0 0 30px 8px rgba(255, 0, 0, 0.4);
+  }
+  #ui .stick::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100px;
+    height: 80px;
+    background: rgba(200, 0, 40, 0.4);
+    border-radius: 100%;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: color-dodge;
+    filter: blur(30px);
+  }
+</style>
+</head>
+<body>
+  <div id="ui">
+    <div class="stick"></div>
+  </div>
+</body>
+</html>

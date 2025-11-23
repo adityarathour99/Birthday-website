@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candle Only</title>
+  <style>
+    body {
+      background: linear-gradient(#fff,#bbb);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .wrapper {
+      position: relative;
+      width: 15rem;
+      height: 30rem;
+      transform: scale(.5);
+      display: flex;
+      justify-content: center;
+      align-items: end;
+    }
+    .candle {
+      position: absolute;
+      bottom: 0;
+      left: 6.5rem;
+      width: 2rem;
+      height: 10rem;
+      background-color: red;
+      border-radius: 1rem / .5rem;
+      background-image: repeating-linear-gradient(
+        45deg,
+        white, white 10%,
+        transparent 10%, transparent 20%
+      );
+    }
+    .candle::before {
+      content: "";
+      position: absolute;
+      width: .5rem;
+      height: 2rem;
+      border-radius: .25rem / .15rem;
+      background-color: black;
+      top: -1.5rem;
+      left: .75rem;
+    }
+    .candle::after {
+      content: "";
+      width: 2rem;
+      height: 1rem;
+      background-color: red;
+      display: block;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="candle"></div>
+  </div>
+</body>
+</html>
